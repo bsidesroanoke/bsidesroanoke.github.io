@@ -1,5 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
+import { getImage } from 'astro:assets';
+import { normalizeRoomName } from '../utils/normalizeRoom';
 import ImprovedSchedule from '../components/ImprovedSchedule/ImprovedSchedule.tsx';
 
 export interface Props {
@@ -11,57 +13,68 @@ export interface Props {
 
 const { event } = Astro.props as Props;
 
-// Get all speakers and create a map of slug to name and pronouns
+// Build a map of speaker slug -> enriched speaker info (photo resolved to a URL for the client).
 const allSpeakers = await getCollection('speakers');
-const speakerMap = new Map();
-const pronounsMap = new Map();
+const speakerMap = new Map<string, {
+  name: string;
+  slug: string;
+  pronouns?: string;
+  title?: string;
+  company?: string;
+  photoUrl?: string;
+}>();
 for (const speaker of allSpeakers) {
   if (speaker && speaker.id) {
     const slug = speaker.id.replace(/\.md$/, '');
-    speakerMap.set(slug, speaker.data.name);
-    pronounsMap.set(slug, speaker.data.pronouns);
+    let photoUrl: string | undefined;
+    if (speaker.data.photo) {
+      try {
+        const img = await getImage({ src: speaker.data.photo, width: 96, height: 96 });
+        photoUrl = img.src;
+      } catch {
+        photoUrl = undefined;
+      }
+    }
+    speakerMap.set(slug, {
+      name: speaker.data.name,
+      slug,
+      pronouns: speaker.data.pronouns,
+      title: speaker.data.title,
+      company: speaker.data.company,
+      photoUrl,
+    });
   }
 }
 
-// Get all talks and sort by startTime
-const allTalks = await getCollection('talks');
-console.log('Schedule Debug - All talks:', allTalks.map(t => ({
-  id: t.id,
-  eventSlug: t.data.eventSlug,
-  featured: t.data.featured,
-  title: t.data.title
-})));
-console.log('Schedule Debug - Talks collection length:', allTalks.length);
-console.log('Schedule Debug - Current event slug:', event?.slug);
+// Build a map of normalized room name -> room metadata.
+const allRooms = await getCollection('rooms');
+const roomMap = new Map<string, { name: string; briefLocation?: string; mapLink?: string }>();
+for (const room of allRooms) {
+  roomMap.set(normalizeRoomName(room.data.name), {
+    name: room.data.name,
+    briefLocation: room.data.briefLocation,
+    mapLink: room.data.mapLink,
+  });
+}
 
-// Filter talks by event if event is provided
+// Get all talks, optionally filtered by event.
+const allTalks = await getCollection('talks');
 let talks = allTalks;
 if (event?.slug) {
   talks = allTalks.filter(talk => talk.data.eventSlug === event.slug);
-  console.log('Schedule Debug - Filtered talks for event:', event.slug, talks.map(t => ({
-    id: t.id,
-    eventSlug: t.data.eventSlug,
-    title: t.data.title
-  })));
 }
 
-// Sort talks by time
-talks.sort((a, b) => new Date(a.data.startTime || a.data.timeSlotStart || a.data.date as string).getTime() - new Date(b.data.startTime || b.data.timeSlotStart || b.data.date as string).getTime());
+// Sort talks by time.
+talks.sort((a, b) =>
+  new Date((a.data.startTime || a.data.timeSlotStart || a.data.date) as string).getTime() -
+  new Date((b.data.startTime || b.data.timeSlotStart || b.data.date) as string).getTime()
+);
 
-// Extract time slots
-function getTimeSlot(talk: any) {
-  // Try new structured fields first, fall back to legacy fields
-  const start = talk.data.startTime || talk.data.timeSlotStart;
-  const end = talk.data.endTime || talk.data.timeSlotEnd;
-  return { start, end };
-}
-
-// Format time slot
-function formatTimeSlot(start: string | undefined, end: string | undefined) {
-  if (!start || !end) return '';
-  const startTime = new Date(start).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', timeZone: 'America/New_York' });
-  const endTime = new Date(end).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', timeZone: 'America/New_York' });
-  return `${startTime} - ${endTime}`;
+// Surface any talk whose room string has no matching room entry (build-time warning).
+for (const talk of talks) {
+  if (talk.data.room && !roomMap.has(normalizeRoomName(talk.data.room))) {
+    console.warn(`[schedule] No "rooms" entry matches room "${talk.data.room}" (talk: ${talk.id})`);
+  }
 }
 ---
 
@@ -70,21 +83,17 @@ function formatTimeSlot(start: string | undefined, end: string | undefined) {
   {talks.length > 0 ? (
     <ImprovedSchedule client:load talks={talks.map(talk => ({
       id: talk.id,
-      slug: talk.id.replace(/\.md$/, ''), // Create slug from filename
+      slug: talk.id.replace(/\.md$/, ''),
       title: talk.data.title,
       speaker: Array.isArray(talk.data.speakers)
-        ? talk.data.speakers.map(slug => ({
-            name: speakerMap.get(slug) || slug,
-            slug: slug,
-            pronouns: pronounsMap.get(slug)
-          }))
+        ? talk.data.speakers.map(slug => speakerMap.get(slug) || { name: slug, slug })
         : [],
       startTime: talk.data.startTime,
       endTime: talk.data.endTime,
-      time: formatTimeSlot(talk.data.startTime, talk.data.endTime),
       room: talk.data.room,
+      roomInfo: talk.data.room ? roomMap.get(normalizeRoomName(talk.data.room)) : undefined,
       track: talk.data.track || 'General Session',
-      abstract: talk.body || talk.data.abstract || '' // Use body as abstract, fallback to frontmatter
+      abstract: talk.body || talk.data.abstract || ''
     }))} eventDate={event?.date || 'Unknown date'} eventSlug={event?.slug} />
   ) : (
     <p class="text-center text-gray-400">No talks available for this event.</p>
