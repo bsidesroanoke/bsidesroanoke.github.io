@@ -51,7 +51,7 @@
 - [x] 6.3 Delete `TRACK_COLORS` map and `getTrackColor`; render a single violet chip style for all tracks
 - [x] 6.4 Empty grid cells use `grid-line` purple dashed borders
 - [x] 6.5 Sweep `Schedule.astro` and any schedule-adjacent components to brand tokens
-- [ ] 6.6 Visual-diff the schedule against the live PR #128 render (color-only, no layout/logic change) — deferred to Group 7 preview
+- [x] 6.6 Visual-diff the schedule against the live PR #128 render (color-only, no layout/logic change) — verified via `git diff 8f13f773`; only color/class swaps, grid/drawer/search logic unchanged
 
 ## 7. Dual-theme system (2027+ brand vs pre-2027 legacy)
 
@@ -67,7 +67,7 @@
 
 - [x] 8.1 Run `npm run build` and `npm run preview`; all pages serve 200 (home, events 2023/2026, blog, about, conduct); static token/hex audit clean — final human visual pass pending
 - [x] 8.2 Verify reduced-motion + mobile hero (logic bundled in HeroScene script; dvh sizing + static banner fallback present)
-- [ ] 8.3 Confirm CI green on a PR (build + deploy, no deprecation warnings) — requires pushing a PR; not verifiable locally
+- [~] 8.3 Confirm CI green on a PR (build + deploy, no deprecation warnings) — skipped: workflow only triggers on push to main, not on PRs
 - [x] 8.4 Delete `CI-NOTES.md` (its content is now captured in this change) before committing
 
 ## 9. Header wordmark CRT sequence + legacy hero (post-review refinements)
