@@ -34,6 +34,7 @@
     },
     "@astrojs/markdoc": {
       "astro": "$astro"
-    }
+    },
+    "postcss-selector-parser": "^6.1.5"
   }
 }

@@ -1,0 +1,65 @@
+---
+export interface Props {
+  class?: string;
+}
+const { class: className = '' } = Astro.props;
+---
+<canvas class={`starfield-backdrop ${className}`} aria-hidden="true"></canvas>
+
+<style>
+  .starfield-backdrop {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+</style>
+
+<script>
+  const TAU = Math.PI * 2;
+  const canvas = document.querySelector('.starfield-backdrop') as HTMLCanvasElement | null;
+
+  if (canvas) {
+    const ctx = canvas.getContext('2d');
+
+    function mulberry32(seed: number) {
+      let a = seed >>> 0;
+      return function () {
+        a |= 0; a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function render() {
+      if (!ctx) return;
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const W = window.innerWidth;
+      const H = window.innerHeight;
+      canvas!.width = Math.round(W * dpr);
+      canvas!.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      const rng = mulberry32(20270);
+      const n = Math.min(220, Math.round((W * H) / 9000));
+      for (let i = 0; i < n; i++) {
+        const x = rng() * W;
+        const y = rng() * H;
+        const r = 0.4 + rng() * 1.3;
+        const a = 0.18 + rng() * 0.62;
+        ctx.globalAlpha = a;
+        ctx.fillStyle = '#f2f7ff';
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, TAU);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    render();
+    window.addEventListener('resize', render);
+  }
+</script>

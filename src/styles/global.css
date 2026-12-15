@@ -2,38 +2,100 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Custom colors */
-:root {
-  --bg-dark: #121212;
-  --surface-dark: #1e1e1e;
-  --text-light: #e0e0e0;
-  --accent-blue: #00bcd4;
-  --accent-green: #00c853;
+/* Theme palettes. .theme-brand = 2027+ neon-noir; .theme-legacy = pre-2027.
+   Values are space-separated RGB so Tailwind's <alpha-value> opacity modifiers work. */
+:root,
+.theme-brand {
+  --c-void: 5 5 15;
+  --c-surface: 14 30 70;
+  --c-surface-2: 22 38 92;
+  --c-line: 45 27 102;
+  --c-hot-white: 242 247 255;
+  --c-neon-cyan: 34 230 255;
+  --c-neon-violet: 122 43 255;
+  --c-neon-violet-bright: 155 92 255;
+  --c-neon-magenta: 255 45 149;
+  --c-grid-line: 92 23 201;
+}
+
+.theme-legacy {
+  --c-void: 17 24 39;        /* old gray-900 */
+  --c-surface: 31 41 55;     /* old gray-800 */
+  --c-surface-2: 55 65 81;   /* old gray-700 */
+  --c-line: 55 65 81;        /* old gray-700 */
+  --c-hot-white: 229 231 235;/* old gray-200 */
+  --c-neon-cyan: 0 188 212;  /* old accent-blue */
+  --c-neon-violet: 0 200 83; /* old accent-green */
+  --c-neon-violet-bright: 0 200 83;
+  --c-neon-magenta: 0 200 83;/* legacy has no magenta */
+  --c-grid-line: 55 65 81;
 }
 
 /* Set a dark background and light text for the entire page */
 body {
-  background-color: var(--bg-dark);
-  color: var(--text-light);
+  background-color: rgb(var(--c-void));
+  color: rgb(var(--c-hot-white));
   font-family: 'Inter', sans-serif;
 }
 
 /* Custom glow effect on buttons and elements */
 .glow-shadow {
-  box-shadow: 0 0 15px var(--accent-blue);
+  box-shadow: 0 0 15px rgb(var(--c-neon-cyan));
   transition: box-shadow 0.3s ease-in-out;
 }
 
 .glow-shadow:hover {
-  box-shadow: 0 0 25px var(--accent-blue);
+  box-shadow: 0 0 25px rgb(var(--c-neon-cyan));
 }
 
-/* Glitch effect for the hero section background */
+/* Neon-tube flicker for the brand wordmark.
+   Cadence rides the hero scene's 91 BPM beat clock: 12 beats = 7.912s per cycle.
+   Steady dual-tube glow with a brief magenta-tube stutter near the end. */
+@keyframes neon-flicker {
+  0%, 86%, 100% {
+    filter: drop-shadow(0 0 18px rgba(34, 230, 255, 0.35)) drop-shadow(0 0 36px rgba(122, 43, 255, 0.25));
+    opacity: 1;
+  }
+  87% {
+    filter: drop-shadow(0 0 8px rgba(34, 230, 255, 0.20));
+    opacity: 0.82;
+  }
+  88% {
+    filter: drop-shadow(0 0 22px rgba(255, 45, 149, 0.50)) drop-shadow(0 0 6px rgba(34, 230, 255, 0.30));
+    opacity: 0.60;
+  }
+  89% {
+    filter: drop-shadow(0 0 18px rgba(34, 230, 255, 0.35)) drop-shadow(0 0 36px rgba(122, 43, 255, 0.25));
+    opacity: 1;
+  }
+  91% {
+    filter: drop-shadow(0 0 6px rgba(255, 45, 149, 0.30));
+    opacity: 0.70;
+  }
+  92% {
+    filter: drop-shadow(0 0 18px rgba(34, 230, 255, 0.35)) drop-shadow(0 0 36px rgba(122, 43, 255, 0.25));
+    opacity: 1;
+  }
+}
+
+.neon-flicker {
+  animation: neon-flicker 7.912s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neon-flicker {
+    animation: none;
+    filter: drop-shadow(0 0 18px rgba(34, 230, 255, 0.35)) drop-shadow(0 0 36px rgba(122, 43, 255, 0.25));
+  }
+}
+
+/* Broken-CRT glitch — restored for pre-2027 (legacy) headers.
+   Accent layers resolve through the theme vars (teal/green under .theme-legacy). */
 @keyframes glitch {
-  0% { text-shadow: -8px -8px 0 var(--accent-blue), 8px 8px 0 var(--accent-green), 12px 12px 0 #ff4444; }
-  12.5% { text-shadow: 10px 10px 0 var(--accent-blue), -10px -10px 0 var(--accent-green), -15px 15px 0 #ffaa00; }
-  25% { text-shadow: -12px 12px 0 var(--accent-blue), 15px -15px 0 var(--accent-green), 18px 8px 0 #ff6b6b; }
-  37.5% { text-shadow: 15px -15px 0 var(--accent-blue), -18px 18px 0 var(--accent-green), -12px -8px 0 #ff8800; }
+  0% { text-shadow: -8px -8px 0 rgb(var(--c-neon-cyan)), 8px 8px 0 rgb(var(--c-neon-violet)), 12px 12px 0 #ff4444; }
+  12.5% { text-shadow: 10px 10px 0 rgb(var(--c-neon-cyan)), -10px -10px 0 rgb(var(--c-neon-violet)), -15px 15px 0 #ffaa00; }
+  25% { text-shadow: -12px 12px 0 rgb(var(--c-neon-cyan)), 15px -15px 0 rgb(var(--c-neon-violet)), 18px 8px 0 #ff6b6b; }
+  37.5% { text-shadow: 15px -15px 0 rgb(var(--c-neon-cyan)), -18px 18px 0 rgb(var(--c-neon-violet)), -12px -8px 0 #ff8800; }
   50% { text-shadow: none; }
   100% { text-shadow: none; }
 }
@@ -42,16 +104,139 @@ body {
   animation: glitch 8s infinite;
 }
 
+/* Brand header wordmark: "BSides" white + "Roanoke" cyan, faint glow.
+   Only "Roanoke" runs a CRT degauss sequence. The cycle is 42s so the burst
+   fires roughly every 42 seconds; the burst itself is ~2.4s (the 94%-99.7%
+   slice): dim + colored static + jitter -> degauss sweep (rainbow RGB-split
+   fringe + skew ripple + wavy scanlines) -> settle -> normal. */
+.brand-wordmark {
+  position: relative;
+  display: inline-block;
+  font-weight: 700;
+  text-shadow: 0 0 2px rgba(34, 230, 255, 0.25);
+}
+.brand-wordmark .wm-bsides { color: rgb(var(--c-hot-white)); }
+.brand-wordmark .wm-roanoke {
+  position: relative;
+  display: inline-block;
+  color: rgb(var(--c-neon-cyan));
+  animation:
+    roanoke-dim 42s ease-in-out infinite,
+    roanoke-push 42s ease-in-out infinite,
+    roanoke-chroma 42s ease-in-out infinite;
+}
+/* Colored static, clipped to the glyph alpha via feComposite "in" (#crt-static).
+   The white text is only the alpha mask; the filter output is the static. */
+.brand-wordmark .wm-roanoke::before {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  color: #fff;
+  opacity: 0;
+  filter: url(#crt-static);
+  mix-blend-mode: screen;
+  animation: static-flicker 42s linear infinite;
+  pointer-events: none;
+}
+/* Wavy scanlines riding the degauss sweep. */
+.brand-wordmark .wm-roanoke::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  color: transparent;
+  opacity: 0;
+  background: repeating-linear-gradient(
+    12deg,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.4) 2px,
+    rgba(0, 0, 0, 0.4) 3px
+  );
+  background-repeat: repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: scan-scroll 1.6s linear infinite, scan-pulse 42s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes scan-scroll {
+  from { background-position: 0 0; }
+  to { background-position: 0 7px; }
+}
+/* Dim while the static + degauss play. */
+@keyframes roanoke-dim {
+  0%, 94%, 99.71%, 100% { opacity: 1; }
+  94.57%, 95.43% { opacity: 0.45; }
+  96% { opacity: 0.7; }
+  97.14% { opacity: 0.9; }
+  98.29% { opacity: 1; }
+}
+/* Colored static jitter burst. */
+@keyframes static-flicker {
+  0%, 94.14%, 96.14%, 100% { opacity: 0; }
+  94.29% { opacity: 0.8; }
+  94.57% { opacity: 0.35; }
+  94.86% { opacity: 0.9; }
+  95.14% { opacity: 0.45; }
+  95.43% { opacity: 0.75; }
+  95.71% { opacity: 0.5; }
+  96% { opacity: 0.2; }
+}
+/* Jitter as the static hits, then the rippling degauss wobble, decaying.
+   Skew-dominant (horizontal shear ripple), rotate kept near zero. */
+@keyframes roanoke-push {
+  0%, 94%, 99.71%, 100% { transform: translate(0, 0) rotate(0deg) skewX(0deg); }
+  94.29% { transform: translate(-1px, 1px) rotate(0.1deg) skewX(2deg); }
+  94.57% { transform: translate(1px, -1px) rotate(-0.1deg) skewX(-2deg); }
+  94.86% { transform: translate(-1px, 0) rotate(0.1deg) skewX(1deg); }
+  95.14% { transform: translate(1px, 1px) rotate(-0.1deg) skewX(-1deg); }
+  95.43% { transform: translate(-1px, -1px) rotate(0.1deg) skewX(2deg); }
+  95.71% { transform: translate(1px, 0) rotate(-0.1deg) skewX(-1deg); }
+  96.14% { transform: translate(-3px, 0) rotate(-0.5deg) skewX(18deg); }
+  96.57% { transform: translate(3px, 0) rotate(0.5deg) skewX(-14deg); }
+  97% { transform: translate(-2px, 0) rotate(-0.3deg) skewX(11deg); }
+  97.43% { transform: translate(2px, 0) rotate(0.3deg) skewX(-8deg); }
+  98% { transform: translate(-1px, 0) rotate(-0.2deg) skewX(5deg); }
+  98.57% { transform: translate(1px, 0) rotate(0.1deg) skewX(-3deg); }
+  99.14% { transform: translate(0, 0) rotate(0deg) skewX(1deg); }
+}
+/* Rainbow RGB-split chromatic fringe riding the sweep. */
+@keyframes roanoke-chroma {
+  0%, 94%, 99.71%, 100% { text-shadow: 0 0 2px rgba(34, 230, 255, 0.25); }
+  94.57% { text-shadow: -2px 0 0 rgba(255, 45, 149, 0.8), 2px 0 0 rgba(34, 230, 255, 0.8); }
+  95.14% { text-shadow: 3px 1px 0 rgba(122, 43, 255, 0.7), -3px -1px 0 rgba(34, 230, 255, 0.7); }
+  95.71% { text-shadow: -3px -1px 0 rgba(255, 45, 149, 0.85), 3px 1px 0 rgba(0, 255, 170, 0.6); }
+  96.29% { text-shadow: 3px 0 0 rgba(255, 140, 0, 0.6), -3px 0 0 rgba(34, 230, 255, 0.85); }
+  96.86% { text-shadow: -2px 1px 0 rgba(255, 45, 149, 0.6), 2px -1px 0 rgba(122, 43, 255, 0.6); }
+  97.71% { text-shadow: 1px 0 0 rgba(34, 230, 255, 0.5), -1px 0 0 rgba(255, 45, 149, 0.4); }
+  98.57% { text-shadow: 0 0 2px rgba(34, 230, 255, 0.3); }
+}
+/* Scanlines ride the degauss sweep. */
+@keyframes scan-pulse {
+  0%, 95.43%, 99.14%, 100% { opacity: 0; }
+  96%, 98.57% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glitch-text { animation: none; }
+  .brand-wordmark .wm-roanoke { animation: none; }
+  .brand-wordmark .wm-roanoke::before { animation: none; opacity: 0; }
+  .brand-wordmark .wm-roanoke::after { animation: none; opacity: 0; }
+}
+
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 10px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--surface-dark);
+  background: rgb(var(--c-surface));
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--accent-blue);
+  background: rgb(var(--c-neon-cyan));
   border-radius: 5px;
 }

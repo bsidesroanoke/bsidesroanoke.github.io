@@ -39,9 +39,9 @@ const sortedTalks = talks.sort((a, b) => {
     <h1 class="text-5xl font-extrabold mb-8 text-center">{`BSides Roanoke ${year} Talks`}</h1>
 
     {!hasScheduledTalks && talks.length > 0 && (
-      <div class="bg-gray-800 border-l-4 border-accent-blue p-6 mb-8 rounded-r-lg shadow-md max-w-4xl mx-auto">
-        <p class="text-lg text-gray-300">
-          <strong class="text-accent-blue">Note:</strong> We're still finalizing the official schedule, but the following talks have been confirmed! Check back closer to the event for a full list of talks, times, and tracks.
+      <div class="bg-surface border-l-4 border-neon-cyan p-6 mb-8 rounded-r-lg shadow-md max-w-4xl mx-auto">
+        <p class="text-lg text-hot-white/80">
+          <strong class="text-neon-cyan">Note:</strong> We're still finalizing the official schedule, but the following talks have been confirmed! Check back closer to the event for a full list of talks, times, and tracks.
         </p>
       </div>
     )}
@@ -50,22 +50,22 @@ const sortedTalks = talks.sort((a, b) => {
     {sortedTalks.map((talk) => {
       const { data, id, rendered } = talk;
       return (
-        <div class="mb-8 pb-8 border-b border-gray-700 last:border-b-0">
+        <div class="mb-8 pb-8 border-b border-line last:border-b-0">
           <h2 id={id.replace(/\.md$/, '')} class="text-3xl font-bold text-white mb-2 scroll-mt-24">{data.title}</h2>
           <div class="flex items-center space-x-4 text-sm font-semibold mb-4">
-            <span class="text-gray-400">
+            <span class="text-hot-white/70">
               {data.startTime && data.endTime
                 ? `${new Date(data.startTime).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' })} - ${new Date(data.endTime).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' })}`
                 : 'TBD'}
             </span>
-            <span class="text-accent-green">{data.room}</span>
+            <span class="text-neon-violet-bright">{data.room}</span>
             {data.speakers && data.speakers.length > 0 && (
-              <div class="text-gray-400">
+              <div class="text-hot-white/70">
                 {data.speakers.map((speakerSlug, index) => (
                   <>
-                    <a href={`/speakers/${speakerSlug}`} class="text-accent-blue hover:underline">
+                    <a href={`/speakers/${speakerSlug}`} class="text-neon-cyan hover:underline">
                       {speakerMap.get(speakerSlug) || speakerSlug}
-                      {pronounsMap.get(speakerSlug) && <span class="text-sm font-normal text-gray-400"> ({pronounsMap.get(speakerSlug)})</span>}
+                      {pronounsMap.get(speakerSlug) && <span class="text-sm font-normal text-hot-white/70"> ({pronounsMap.get(speakerSlug)})</span>}
                     </a>
                     {index < data.speakers.length - 1 && ', '}
                   </>

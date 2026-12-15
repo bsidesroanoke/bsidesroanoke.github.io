@@ -36,18 +36,18 @@ const sortedSpeakers = eventSpeakers.sort((a, b) => a.data.name.localeCompare(b.
         const content = Markdoc.transform(ast);
         const html = Markdoc.renderers.html(content);
         return (
-          <div class="border-b border-gray-700 py-8">
+          <div class="border-b border-line py-8">
             <div class="flex flex-col md:flex-row gap-8 items-start">
               <div class="md:w-1/4 text-center md:text-left flex-shrink-0">
                 {speaker.data.photo && (
                   <Image src={speaker.data.photo} alt={speaker.data.name} width={150} height={150} class="rounded-full mx-auto md:mx-0" />
                 )}
                 <h2 class="text-2xl font-bold mt-4">
-                  <a href={`/speakers/${speaker.id.replace(/\.md$/, '')}`} class="hover:text-accent-blue transition-colors">
-                    {speaker.data.name}{speaker.data.pronouns && <><br /><span class="text-lg font-normal text-gray-400">({speaker.data.pronouns})</span></>}
+                  <a href={`/speakers/${speaker.id.replace(/\.md$/, '')}`} class="hover:text-neon-cyan transition-colors">
+                    {speaker.data.name}{speaker.data.pronouns && <><br /><span class="text-lg font-normal text-hot-white/70">({speaker.data.pronouns})</span></>}
                   </a>
                 </h2>
-                {speaker.data.location && <p class="text-gray-400 mt-1">{speaker.data.location}</p>}
+                {speaker.data.location && <p class="text-hot-white/70 mt-1">{speaker.data.location}</p>}
               </div>
               <div class="md:w-3/4">
                 <div class="prose prose-invert max-w-none" set:html={html} />

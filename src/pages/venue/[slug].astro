@@ -1,6 +1,8 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
+import StarfieldBackdrop from '../../components/StarfieldBackdrop.astro';
+import MountainRidge from '../../components/MountainRidge.astro';
 import Markdoc from '@markdoc/markdoc';
 
 export async function getStaticPaths() {
@@ -18,13 +20,17 @@ const { data } = event;
 const slug = event.id.replace('.md', '');
 const renderedVenueInfo = Markdoc.renderers.html(Markdoc.transform(Markdoc.parse(data.venue_parking || '')));
 ---
-<Layout title={`Venue & Parking - ${data.title}`} eventSlug={slug}>
-  <section class="container mx-auto px-4 py-16 md:py-24">
-    <div class="max-w-3xl mx-auto">
-      <h1 class="text-4xl md:text-5xl font-extrabold text-white mb-8 text-center">Venue & Parking for {data.title}</h1>
-      <div class="bg-gray-800 rounded-2xl p-8 border border-gray-700">
-        <div class="prose prose-invert max-w-none prose-h2:mt-0 whitespace-pre-line" set:html={renderedVenueInfo} />
+<Layout title={`Venue & Parking - ${data.title}`} eventSlug={slug} hideFooter>
+  <StarfieldBackdrop />
+  <div class="relative z-10 flex flex-col min-h-[100dvh]">
+    <section class="container mx-auto px-4 py-16 md:py-24 flex-1">
+      <div class="max-w-3xl mx-auto">
+        <h1 class="text-4xl md:text-5xl font-extrabold text-white mb-8 text-center">Venue & Parking for {data.title}</h1>
+        <div class="bg-surface rounded-2xl p-8 border border-line">
+          <div class="prose prose-invert max-w-none prose-h2:mt-0 whitespace-pre-line" set:html={renderedVenueInfo} />
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+    <MountainRidge />
+  </div>
 </Layout>

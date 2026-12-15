@@ -1,8 +1,10 @@
 ---
+import { Image } from 'astro:assets';
 import EventsUi from '../../components/EventsUi.astro';
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import Markdoc from '@markdoc/markdoc';
+import fallbackHero from '../../assets/gallery_room.png';
 
 
 // Get all events to generate dynamic routes
@@ -32,7 +34,27 @@ export const prerender = true;
 ---
 
 <Layout title={eventData.title} eventSlug={slug}>
-  <EventsUi event={eventData}>
+  <!-- Legacy event hero (old-style hero image banner) -->
+  <header class="w-full py-20 md:py-32 flex items-center justify-center text-center relative overflow-hidden bg-void min-h-[250px] md:min-h-[350px]">
+    <Image
+      src={event.data.heroImage || fallbackHero}
+      alt={event.data.heroImageAlt || `Cover image for ${eventData.title}`}
+      class="absolute inset-0 w-full h-full object-cover opacity-30"
+    />
+    <div class="relative z-10 p-6 md:p-12 bg-surface/70 rounded-3xl">
+      <h1 class="text-4xl md:text-6xl font-extrabold text-hot-white mb-4">{eventData.title}</h1>
+      {eventData.description && (
+        <p class="text-xl md:text-2xl text-hot-white/80 mb-8">{eventData.description}</p>
+      )}
+      {eventData.location && (
+        <a href={`/venue/${slug}`} class="inline-block bg-surface-2 text-hot-white px-6 py-2 rounded-full font-semibold hover:bg-neon-violet transition-colors">
+          {eventData.location}
+        </a>
+      )}
+    </div>
+  </header>
+
+  <EventsUi event={eventData} hideTitle={true}>
     <Fragment set:html={renderedContent} />
   </EventsUi>
 </Layout>

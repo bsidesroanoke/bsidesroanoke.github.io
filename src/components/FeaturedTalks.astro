@@ -119,23 +119,23 @@ function isEventDayOrBefore(dateString: string) {
 {featuredTalks.length > 0 && (
   <div class="container mx-auto px-4 py-4 md:py-6">
     <h2 class="text-3xl md:text-5xl font-bold text-center mb-8">Featured Talks {currentEvent ? (isEventDayOrBefore(currentEvent.date) ? 'for' : 'from') + ' ' + formatDate(currentEvent.date) : 'Upcoming Event'}</h2>
-    <div class="bg-gray-800 rounded-3xl p-8 border border-gray-700">
+    <div class="bg-surface rounded-3xl p-8 border border-line">
       {featuredTalks.map((talk: any) => (
-        <div class="mb-8 pb-8 border-b border-gray-700 last:border-b-0">
+        <div class="mb-8 pb-8 border-b border-line last:border-b-0">
           <div class="flex flex-col sm:flex-row sm:items-start justify-between mb-1 gap-2 sm:gap-0">
             <h3 class="text-2xl font-bold text-white min-w-0 max-w-lg break-words">{talk.data.title}</h3>
             <div class="flex items-center space-x-4 shrink-0">
-              <span class="text-sm font-semibold text-gray-400">{getTimeSlot(talk)}</span>
-              <span class="text-sm font-semibold text-accent-green">{talk.data.room || talk.data.location}</span>
+              <span class="text-sm font-semibold text-hot-white/70">{getTimeSlot(talk)}</span>
+              <span class="text-sm font-semibold text-neon-violet-bright">{talk.data.room || talk.data.location}</span>
             </div>
           </div>
           {(() => {
             const names = getSpeakerNames(talk);
             return names.length > 0 ? (
-              <p class="text-gray-300 mt-1 mb-4">by {names.join(', ')}</p>
+              <p class="text-hot-white/80 mt-1 mb-4">by {names.join(', ')}</p>
             ) : null;
           })()}
-          <div class="text-gray-300 whitespace-pre-line">
+          <div class="text-hot-white/80 whitespace-pre-line">
             <span class="font-bold">Abstract:</span><br/>
             {talk.body ? (
               <span set:html={marked.parse(talk.body).trim()} />

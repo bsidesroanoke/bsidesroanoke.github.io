@@ -7,11 +7,16 @@ export default {
   theme: {
     extend: {
       colors: {
-        'accent-blue': '#00bcd4',
-        'accent-green': '#00c853',
-        'bg-dark': '#121212',
-        'surface-dark': '#1e1e1e',
-        'text-light': '#e0e0e0'
+        'void': 'rgb(var(--c-void) / <alpha-value>)',
+        'surface': 'rgb(var(--c-surface) / <alpha-value>)',
+        'surface-2': 'rgb(var(--c-surface-2) / <alpha-value>)',
+        'line': 'rgb(var(--c-line) / <alpha-value>)',
+        'hot-white': 'rgb(var(--c-hot-white) / <alpha-value>)',
+        'neon-cyan': 'rgb(var(--c-neon-cyan) / <alpha-value>)',
+        'neon-violet': 'rgb(var(--c-neon-violet) / <alpha-value>)',
+        'neon-violet-bright': 'rgb(var(--c-neon-violet-bright) / <alpha-value>)',
+        'neon-magenta': 'rgb(var(--c-neon-magenta) / <alpha-value>)',
+        'grid-line': 'rgb(var(--c-grid-line) / <alpha-value>)'
       }
     },
   },
