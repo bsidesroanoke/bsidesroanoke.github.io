@@ -80,6 +80,16 @@ const sponsors = defineCollection({
   }),
 });
 
+// Define the rooms collection
+const rooms = defineCollection({
+  loader: glob({ pattern: ['**/*.md'], base: './src/content/rooms' }),
+  schema: z.object({
+    name: z.string(),
+    briefLocation: z.string().optional(),
+    mapLink: z.string().optional(),
+  }),
+});
+
 // Define the CFP collection
 const cfp = defineCollection({
   loader: glob({ pattern: ['**/*.md'], base: './src/content/cfp' }),
@@ -103,6 +113,7 @@ export const collections = {
   talks,
   speakers,
   sponsors,
+  rooms,
   cfp,
   about,
 };
