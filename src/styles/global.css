@@ -1,3 +1,6 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/montserrat';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -18,6 +21,15 @@
   --c-grid-line: 92 23 201;
 }
 
+/* Typography tokens are scoped to .theme-brand ONLY (not :root) so that a
+   theme-legacy page resolves neither --font-body nor --font-display to a web
+   font. Colors use :root as a global default; fonts deliberately do not, to
+   keep legacy frozen on the system-sans stack. */
+.theme-brand {
+  --font-body: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Montserrat Variable', ui-sans-serif, system-ui, sans-serif;
+}
+
 .theme-legacy {
   --c-void: 17 24 39;        /* old gray-900 */
   --c-surface: 31 41 55;     /* old gray-800 */
@@ -35,7 +47,30 @@
 body {
   background-color: rgb(var(--c-void));
   color: rgb(var(--c-hot-white));
-  font-family: 'Inter', sans-serif;
+}
+
+/* Brand typography. The .theme-brand class on <body> gives heading rules
+   specificity (0,1,1), which wins over Tailwind weight utilities
+   (font-bold/extrabold/semibold at (0,1,0)) without !important.
+   Legacy references neither token, so it stays on the system-sans stack. */
+body.theme-brand {
+  font-family: var(--font-body);
+}
+.theme-brand h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+.theme-brand h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+.theme-brand h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+.theme-brand strong,
+.theme-brand b {
+  font-weight: 700;
 }
 
 /* Custom glow effect on buttons and elements */
@@ -112,6 +147,7 @@ body {
 .brand-wordmark {
   position: relative;
   display: inline-block;
+  font-family: var(--font-display);
   font-weight: 700;
   text-shadow: 0 0 2px rgba(34, 230, 255, 0.25);
 }

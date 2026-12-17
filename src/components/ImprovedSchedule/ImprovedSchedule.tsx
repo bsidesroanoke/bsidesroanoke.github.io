@@ -367,7 +367,7 @@ const ImprovedSchedule = ({ talks = [], eventSlug }: Props) => {
   );
 
   return (
-    <div className="min-h-screen bg-void font-sans text-hot-white">
+    <div className="min-h-screen bg-void text-hot-white">
       <div className="bg-surface p-4 rounded-xl shadow-lg mb-6">
         <input
           type="text"
