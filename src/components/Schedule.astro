@@ -96,7 +96,7 @@ for (const talk of talks) {
       abstract: talk.body || talk.data.abstract || ''
     }))} eventDate={event?.date || 'Unknown date'} eventSlug={event?.slug} />
   ) : (
-    <p class="text-center text-gray-400">No talks available for this event.</p>
+    <p class="text-center text-hot-white/70">No talks available for this event.</p>
   )}
 </div>
 

@@ -13,7 +13,7 @@ interface Props {
 const { title, description, pubDate, cover, coverAlt, readMoreLink } = Astro.props as Props;
 ---
 
-<div class="bg-gray-900 rounded-3xl p-6 border border-gray-700 hover:border-accent-green transition-colors">
+<div class="bg-void rounded-3xl p-6 border border-line hover:border-neon-violet transition-colors">
   <!-- Use the provided cover image if it exists, otherwise use the default fallback -->
   {cover && (
     <Image
@@ -24,16 +24,16 @@ const { title, description, pubDate, cover, coverAlt, readMoreLink } = Astro.pro
   )}
 
   <h3 class="text-xl font-bold text-white mb-1">{title}</h3>
-  <p class="text-sm text-gray-500 mb-2">{new Date(pubDate || '').toLocaleDateString()}</p>
+  <p class="text-sm text-hot-white/60 mb-2">{new Date(pubDate || '').toLocaleDateString()}</p>
 
   {description && (
-    <p class="text-gray-400 mb-4">
+    <p class="text-hot-white/70 mb-4">
       {description.length > 150 ? `${description.substring(0, 150)}...` : description}
     </p>
   )}
 
   {readMoreLink && (
-    <a href={readMoreLink} class="text-accent-blue font-semibold hover:underline">
+    <a href={readMoreLink} class="text-neon-cyan font-semibold hover:underline">
       Read More
     </a>
   )}

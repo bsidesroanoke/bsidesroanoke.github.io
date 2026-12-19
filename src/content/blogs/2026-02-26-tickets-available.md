@@ -3,7 +3,7 @@ title: "Get Your Spot for BSides Roanoke 2026!"
 pubDate: "2026-02-26"
 author: "BSides Roanoke Team"
 tags: ["bsidesroa2026"]
-cover: "../../../public/b-sides-roanoke.svg"
+cover: "../../../public/banner_1600x400.png"
 coverAlt: "BSides Roanoke Conference"
 ---
 
@@ -23,7 +23,7 @@ The moment you've all been asking about is finally HERE! **BSides Roanoke 2026 t
 
 <div class="my-8 text-center">
 
-<a href="https://www.zeffy.com/en-US/ticketing/bsides-roanoke--2026" class="inline-block px-10 py-5 bg-accent-blue text-gray-900 rounded-full font-bold text-xl hover:bg-opacity-80 transition-colors glow-shadow">GET YOUR TICKETS NOW!</a>
+<a href="https://www.zeffy.com/en-US/ticketing/bsides-roanoke--2026" class="inline-block px-10 py-5 bg-neon-cyan text-void rounded-full font-bold text-xl hover:bg-opacity-80 transition-colors glow-shadow">GET YOUR TICKETS NOW!</a>
 
 </div>
 

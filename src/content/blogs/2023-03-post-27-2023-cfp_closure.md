@@ -3,7 +3,7 @@ title: "BSides Roanoke 2023 CFP Closure!"
 pubDate: "2023-03-27"
 author: "BSides Roanoke Team"
 tags: ["bsidesroa2023"]
-cover: "../../../public/b-sides-roanoke.svg"
+cover: "../../../public/banner_1600x400.png"
 coverAlt: "BSides Roanoke conference"
 ---
 

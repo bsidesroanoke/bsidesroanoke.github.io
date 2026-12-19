@@ -4,18 +4,19 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { getCollection } from 'astro:content';
 import '../styles/global.css';
-import defaultOgImage from '../assets/gallery_room.png';
+const DEFAULT_OG_IMAGE = '/banner_1600x400.png';
 
 export interface Props {
 	title: string;
 	eventSlug?: string; // Accept an optional event slug
 	description?: string;
 	image?: string;
+	hideFooter?: boolean;
 }
 
-const { title, eventSlug: pageEventSlug, description = "BSides Roanoke - Security B-Sides Conference in Roanoke, VA", image } = Astro.props;
+const { title, eventSlug: pageEventSlug, description = "BSides Roanoke - Security B-Sides Conference in Roanoke, VA", image, hideFooter = false } = Astro.props;
 
-const ogImage = image ? new URL(image, Astro.site).toString() : new URL(defaultOgImage.src, Astro.site).toString();
+const ogImage = image ? new URL(image, Astro.site).toString() : new URL(DEFAULT_OG_IMAGE, Astro.site).toString();
 
 // Determine latest event
 const events = await getCollection('events');
@@ -25,6 +26,10 @@ const latestEventSlug = latestEvent.id.replace('.md', '');
 let eventSlugForHeader = pageEventSlug || latestEventSlug;
 
 const isPastEvent = pageEventSlug && pageEventSlug !== latestEventSlug;
+
+// Theme by event year: 2027+ = brand (neon-noir), earlier = legacy (old gray/teal/green).
+const eventYear = parseInt((eventSlugForHeader.match(/\d{4}/) || ['0'])[0], 10);
+const themeClass = eventYear >= 2027 ? 'theme-brand' : 'theme-legacy';
 
 // Check if the event for the header has talks
 const allTalks = await getCollection('talks');
@@ -46,7 +51,9 @@ const hasVenue = Boolean(currentEvent?.data.venue_parking);
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/png" href="/bsides_logo_square.png" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="alternate icon" type="image/png" href="/favicon_32.png" sizes="32x32" />
+		<link rel="apple-touch-icon" href="/favicon_144.png" />
 		<SEO
 			title={`BSides Roanoke - ${title}`}
 			description={description}
@@ -69,14 +76,14 @@ const hasVenue = Boolean(currentEvent?.data.venue_parking);
 			extend={{
 				meta: [
 					{ property: "og:url", content: Astro.url.href },
-					{ property: "og:logo", content: new URL("/bsides_logo_square.png", Astro.site).toString() }
+					{ property: "og:logo", content: new URL("/logo_nogrid_color.svg", Astro.site).toString() }
 				]
 			}}
 		/>
 	</head>
-	<body class="bg-gray-900 text-gray-100 font-sans">
-		<Header title={title} eventSlug={eventSlugForHeader} hasTalks={hasTalksForEvent} hasScheduledTalks={hasScheduledTalks} isPastEvent={isPastEvent} latestEventSlug={latestEventSlug} hasRegistration={hasRegistration} hasCfp={hasCfp} hasVenue={hasVenue} />
+	<body class={`${themeClass} bg-void text-hot-white font-sans`}>
+		<Header title={title} eventSlug={eventSlugForHeader} theme={themeClass} hasTalks={hasTalksForEvent} hasScheduledTalks={hasScheduledTalks} isPastEvent={isPastEvent} latestEventSlug={latestEventSlug} hasRegistration={hasRegistration} hasCfp={hasCfp} hasVenue={hasVenue} />
 		<slot />
-		<Footer />
+		{!hideFooter && <Footer />}
 	</body>
 </html>

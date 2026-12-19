@@ -3,7 +3,7 @@ title: "BSides Roanoke 2024 CFP Announcement"
 pubDate: "2024-02-04"
 author: "BSides Roanoke Team"
 tags: ["bsidesroa2024"]
-cover: "../../../public/b-sides-roanoke.svg"
+cover: "../../../public/banner_1600x400.png"
 coverAlt: "BSides Roanoke conference"
 ---
 

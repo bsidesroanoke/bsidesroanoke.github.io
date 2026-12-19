@@ -1,5 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import StarfieldBackdrop from '../components/StarfieldBackdrop.astro';
+import MountainRidge from '../components/MountainRidge.astro';
 import { getEntry, render } from 'astro:content';
 
 const about = await getEntry('about', 'about');
@@ -8,13 +10,17 @@ if (!about) {
 }
 const { Content } = await render(about);
 ---
-<Layout title="About BSides Roanoke">
-  <section id="about-page" class="container mx-auto px-4 py-16 md:py-24">
-    <div class="max-w-3xl mx-auto">
-      <h1 class="text-4xl md:text-5xl font-bold mb-8 text-center">{about.data.title}</h1>
-      <article class="prose prose-invert max-w-none p-6 md:p-8 text-lg text-gray-300 leading-relaxed space-y-6">
-        <Content />
-      </article>
-    </div>
-  </section>
+<Layout title="About BSides Roanoke" hideFooter>
+  <StarfieldBackdrop />
+  <div class="relative z-10 flex flex-col min-h-[100dvh]">
+    <section id="about-page" class="container mx-auto px-4 py-16 md:py-24 flex-1">
+      <div class="max-w-3xl mx-auto">
+        <h1 class="text-4xl md:text-5xl font-bold mb-8 text-center">{about.data.title}</h1>
+        <article class="prose prose-invert max-w-none p-6 md:p-8 text-lg text-hot-white/80 leading-relaxed space-y-6">
+          <Content />
+        </article>
+      </div>
+    </section>
+    <MountainRidge />
+  </div>
 </Layout>

@@ -1,14 +1,18 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import StarfieldBackdrop from '../components/StarfieldBackdrop.astro';
+import MountainRidge from '../components/MountainRidge.astro';
 ---
 
-<Layout title="Code of Conduct">
+<Layout title="Code of Conduct" hideFooter>
+    <StarfieldBackdrop />
+    <div class="relative z-10 flex flex-col min-h-[100dvh]">
     <!-- Code of Conduct Section -->
-    <section id="conduct" class="container mx-auto px-4 py-16 md:py-24">
+    <section id="conduct" class="container mx-auto px-4 py-16 md:py-24 flex-1">
       <div class="max-w-3xl mx-auto">
         <h1 class="text-4xl md:text-5xl font-bold mb-8 text-center">Code of Conduct</h1>
         
-        <div class="bg-gray-800 rounded-2xl p-6 md:p-8 border border-gray-700">
+        <div class="bg-surface rounded-2xl p-6 md:p-8 border border-line">
           <p class="mb-6 text-lg">
             BSides Roanoke is dedicated to providing a harassment-free conference experience for everyone, regardless of gender, sexual orientation, disability, physical appearance, body size, race, or religion.
           </p>
@@ -39,7 +43,7 @@ import Layout from '../layouts/Layout.astro';
           
           <h2 class="text-2xl font-bold mb-4 mt-8">Enforcement</h2>
           <p class="mb-6">
-            Instances of abusive, harassing, or otherwise unacceptable behavior may be reported by contacting the event team at <a href="mailto:info@roanokeinfosec.org" class="text-accent-blue hover:underline">info@roanokeinfosec.org</a>. All complaints will be reviewed and investigated promptly and fairly.
+            Instances of abusive, harassing, or otherwise unacceptable behavior may be reported by contacting the event team at <a href="mailto:info@roanokeinfosec.org" class="text-neon-cyan hover:underline">info@roanokeinfosec.org</a>. All complaints will be reviewed and investigated promptly and fairly.
           </p>
           
           <h2 class="text-2xl font-bold mb-4 mt-8">Consequences</h2>
@@ -49,4 +53,6 @@ import Layout from '../layouts/Layout.astro';
         </div>
       </div>
     </section>
+    <MountainRidge />
+    </div>
 </Layout>
